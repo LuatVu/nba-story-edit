@@ -7,7 +7,7 @@ description: Edit long-form NBA documentary, biography, behind-the-scenes and sa
 > **"Facebook meme posts"** ở cuối file và đọc `references/facebook-post.md`. Không áp dụng quy tắc video.
 
 > **Làm Shorts (9:16, < 3 phút)?** Đi thẳng tới mục **"Shorts"** ở cuối file. Phần lớn quy tắc
-> long-form bên dưới (không phụ đề, footage lồng khung, giữ shot lâu) **không áp dụng** cho Shorts.
+> long-form bên dưới (không phụ đề, giữ shot lâu) **không áp dụng** cho Shorts.
 
 # NBA Story Edit — SOFA Zone style, US market
 
@@ -44,16 +44,16 @@ Chi tiết ở `references/visual-spec.md` mục "US adaptation".
 **Mọi video long-form dùng một bộ nhận diện duy nhất**, rút từ video "How GTA 6 Took Over the NBA".
 **Đọc `references/longform-theme.md` trước khi làm đồ hoạ.** Code dùng lại: `scripts/lf_theme.py`.
 Khi `visual-spec.md` (bảng màu đen/cam, chapter card serif nghiêng, vòng chân `#E8912A`) mâu thuẫn
-với theme này, **theme thắng**. Nhịp cắt, cấu trúc chapter, khung footage 82 %, end card vẫn theo
+với theme này, **theme thắng**. Nhịp cắt, cấu trúc chapter, end card vẫn theo
 phần đo SOFA Zone bên dưới. Shorts không dùng theme này.
 
 Tóm tắt:
-- **Màu:** hồng `#FF40A0` (chính: kicker, cột chính, mốc, cung, viền khung footage) ·
+- **Màu:** hồng `#FF40A0` (chính: kicker, cột chính, mốc, cung) ·
   xanh ngọc `#28E1D7` (bóng lệch dưới số lớn và tiêu đề, mốc chốt, hệ số, khoảng cách) ·
   chữ `#FFFFFF` / `#E1DCE8` / `#AAA4B4` · so sánh `#BEB8C8`.
 - **Chữ:** Anton cho số và tiêu đề (trắng, viền đen, bóng xanh ngọc +7 px) · Montserrat ExtraBold
   cho kicker, nhãn IN HOA, trích dẫn, dòng nguồn.
-- **Footage:** khung 82 % bo 22 px trên nền lưới tối 48 px, viền hồng mảnh; grade
+- **Footage:** **toàn màn hình 1920×1080** (scale phủ + crop giữa), không khung, không viền, không HUD; grade
   `eq=contrast=1.06:saturation=0.96`, tư liệu cũ thêm desaturate + grain.
 - **Đồ hoạ số liệu:** 8 mẫu `stat · bars · timeline · org · map · threshold · flywheel · quote`,
   nền ảnh thật mờ 30 px + tối 45 % + Ken Burns, kicker hồng góc trên trái, dòng nguồn góc dưới trái.
@@ -84,7 +84,7 @@ Khán giả NBA Mỹ cực kỳ thạo số liệu; một con số sai là mất
 Ghi nguồn + ngày truy xuất vào `facts.md` cạnh project.
 
 ### 3. Chuẩn bị asset
-- **Đồ hoạ số liệu, thẻ chương, thẻ tiêu đề, end card, khung footage: `scripts/lf_theme.py`**
+- **Đồ hoạ số liệu, thẻ chương, thẻ tiêu đề, end card, filter footage toàn màn hình: `scripts/lf_theme.py`**
   (theme chuẩn, xem `references/longform-theme.md`). Viết `graphics.json` cho video
   (`python scripts/lf_theme.py --example` in mẫu), lấy mốc `t` từ timestamp từng từ của VO, chạy
   `--still` để soát bố cục rồi render MP4. `scripts/make_chart.py` chỉ còn dùng cho chart dọc dạng
@@ -209,12 +209,14 @@ khoảng lặng 0.4–0.8s ở black frame giữa các chapter.
 - **Không để chart hay ảnh đứng yên quá 8 giây** mà không có gì chuyển động. Xem bước 5b.
 - **Nhịp lưỡng cực**, không cắt đều tay: montage ngắn xen với shot giữ rất lâu.
   Tỉ lệ cụ thể **chọn theo nội dung**, không có con số cố định — xem bảng phân bố 5 video.
-- **Footage không tràn viền (long-form; Shorts tràn viền 9:16).** Mặc định lồng trong khung bo góc **rộng ~82%** trên nền lưới tối,
-  có HUD. Full-bleed chỉ dành cho khoảnh khắc lớn. Footage chỉ chiếm ~27% thời lượng.
-  Khung chuẩn của theme: 1574×886 tại (173, 97), bo 22 px, lưới `#16141E` ô 48 px trên `#0A090E`,
-  viền hồng `#FF40A0` mảnh (`lf_theme.frame_overlay()` + `lf_theme.footage_filter()`).
+- **Footage long-form phát toàn màn hình (quy định 03/12/2026, thay quy tắc khung 82 % cũ).** Mọi clip,
+  kể cả slow-mo và tư liệu cũ, phát đúng khổ 1920×1080: scale phủ kín + crop giữa, không khung bo góc,
+  không nền lưới, không viền hồng, không HUD. Dùng `lf_theme.footage_filter(opt, slow)` (mặc định đã
+  full screen, 1 input). Trong Premiere: Scale vừa khung (Treatment A), không Track Matte, không HUD.
+  `frame_overlay()` / `framed=True` chỉ còn để dùng khi người dùng yêu cầu rõ. Shorts vẫn tràn viền 9:16.
+  Phần đo SOFA Zone (khung 82 %) trong `visual-spec.md`/`sources.md` chỉ là dữ liệu tham khảo.
 - **Giữ footage lâu, cắt đồ hoạ nhanh (long-form).** Shot footage trung vị 10–17 s; shot đồ hoạ 3,5–4,6 s.
-- **Khung lồng KHÔNG phải biện pháp bản quyền.** Thu nhỏ và cắt bỏ logo nguồn không bảo vệ gì,
+- **Thu nhỏ footage KHÔNG phải biện pháp bản quyền.** Thu nhỏ và cắt bỏ logo nguồn không bảo vệ gì,
   riêng việc gỡ logo còn làm xấu đi. Đọc `references/sources.md` trước khi dùng footage của
   bên thứ ba.
 - **Không watermark góc, không sting mở đầu.** Nhưng **có bumper logo mờ** giữa video
@@ -294,8 +296,8 @@ Tóm tắt:
 
 | File | Nội dung |
 |---|---|
-| `references/longform-theme.md` | **Theme long-form chuẩn "Vice neon"**: màu, font, khung footage, 8 mẫu đồ hoạ, chuyển động, thẻ chương, end card |
-| `scripts/lf_theme.py` | Module theme: token màu/font, `frame_overlay`, `footage_filter`, 8 mẫu đồ hoạ động từ JSON, `chapter_card`, `title_card`, `end_card` |
+| `references/longform-theme.md` | **Theme long-form chuẩn "Vice neon"**: màu, font, footage toàn màn hình, 8 mẫu đồ hoạ, chuyển động, thẻ chương, end card |
+| `scripts/lf_theme.py` | Module theme: token màu/font, `footage_filter` (footage toàn màn hình), `frame_overlay` (khung cũ, chỉ khi được yêu cầu), 8 mẫu đồ hoạ động từ JSON, `chapter_card`, `title_card`, `end_card` |
 | `references/shorts-spec.md` | **Shorts**: số đo 3 video mẫu, cấu trúc, caption, cutout animation, slow-mo, cover, checklist |
 | `references/shorts-analysis-data/` | Contact sheet, chuỗi frame từng hiệu ứng, điểm cắt của 3 Shorts mẫu |
 | `scripts/shorts_cutout.py` | Tách cầu thủ khỏi nền ảnh (rembg) → PNG trong suốt |

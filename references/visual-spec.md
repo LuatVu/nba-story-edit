@@ -3,7 +3,9 @@
 > SOFA Zone (khung footage, bumper, mở đầu, telestration, cấu trúc end card, US adaptation).
 > Chỗ nào bên dưới nói về màu/kiểu chữ khác theme, theme thắng.
 
-## Khung hình chủ đạo — footage KHÔNG full-bleed
+## Khung hình chủ đạo — footage KHÔNG full-bleed (số đo SOFA Zone, Turn On Hoops KHÔNG áp dụng)
+
+> **Từ 03/12/2026 footage long-form phát toàn màn hình 1920×1080, không lồng khung 82 %** (quyết định của người dùng). Mục này chỉ giữ số đo kênh gốc để tham khảo.
 
 Đo 4 video (685 mẫu, 1 khung/10 s): **footage sân cỏ chỉ chiếm 27% thời lượng**
 (haaland 51% · psg 38% · ucl 24% · zidane 16%). Phần còn lại là đồ hoạ, chân dung, khung thiết kế.

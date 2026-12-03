@@ -234,8 +234,8 @@ Khi người dùng đưa file cảnh quay / highlight để cắt minh hoạ:
    montage dài không lời.
 3. **Luôn có narration đè lên.** Đoạn footage không lời là đoạn yếu nhất về cả fair use
    lẫn phong cách — kênh này có mật độ lời 96–98%.
-4. **Đóng khung 82% chiều ngang** trên nền lưới tối, thêm HUD. Công thức ở
-   `premiere-recipes.md` (Treatment B/C).
+4. **Phát toàn màn hình 1920×1080** (từ 03/12/2026 kênh bỏ khung 82 % của SOFA Zone).
+   `lf_theme.footage_filter()` hoặc Treatment A trong `premiere-recipes.md`.
 5. **Telestration lên trên** — đây mới là phần biến clip thành phân tích.
 6. **Ghi nguồn** trong mô tả video nếu clip không phải tự quay.
 

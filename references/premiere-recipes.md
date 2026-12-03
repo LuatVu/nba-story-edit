@@ -12,6 +12,9 @@ MCP server `premiere-pro` chỉ quảng cáo 5 tool, catalog thật hơn 280 too
 
 **Không bịa tên tool.** Tên dưới đây là **tên effect của Premiere**, không phải tên MCP tool.
 
+> **Từ 03/12/2026 footage long-form phát toàn màn hình 1920×1080, không lồng khung 82 %**: dùng Treatment A (Scale vừa khung), không Track Matte bo góc,
+> không HUD. Thứ tự layer và Treatment B/C bên dưới chỉ dùng khi người dùng yêu cầu rõ kiểu khung lồng.
+
 ## Thứ tự layer — quan trọng
 
 Đã kiểm chứng bằng render thật. Sai thứ tự là hỏng look:

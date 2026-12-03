@@ -5,7 +5,7 @@ behind-the-scenes). Rút từ video "How GTA 6 Took Over the NBA" (21/11/2026), 
 chuẩn ngày 23/11/2026. Khi tài liệu cũ (`visual-spec.md`, bảng màu đen/cam, chapter card serif
 nghiêng, vòng chân `#E8912A`) mâu thuẫn với file này, **file này thắng**.
 
-Code dùng lại: `scripts/lf_theme.py` (token màu, font, khung footage, 8 mẫu đồ hoạ động, thẻ chương,
+Code dùng lại: `scripts/lf_theme.py` (token màu, font, filter footage toàn màn hình, 8 mẫu đồ hoạ động, thẻ chương,
 thẻ tiêu đề, end card). Đừng viết lại mẫu từ đầu cho từng video. Import module hoặc gọi CLI, chỉ viết
 spec số liệu của video đó.
 
@@ -17,7 +17,7 @@ Phạm vi: chỉ long-form 16:9. **Shorts giữ style riêng** (`shorts-spec.md`
 
 | Token | Mã | RGB | Dùng cho |
 |---|---|---|---|
-| `PINK` (chính) | **#FF40A0** | 255, 64, 160 | Ô nhãn (kicker) mọi đồ hoạ, nhãn "CHAPTER N", thanh/cột chính, chấm mốc thời gian, đường cung bản đồ, chữ tô sáng trong trích dẫn, viền avatar, **viền mảnh quanh khung footage** |
+| `PINK` (chính) | **#FF40A0** | 255, 64, 160 | Ô nhãn (kicker) mọi đồ hoạ, nhãn "CHAPTER N", thanh/cột chính, chấm mốc thời gian, đường cung bản đồ, chữ tô sáng trong trích dẫn, viền avatar |
 | `TEAL` (phụ) | **#28E1D7** | 40, 225, 215 | **Bóng lệch dưới mọi con số lớn và tiêu đề**, mốc quan trọng nhất, hệ số nhân (`~4.7×`), vạch khoảng cách (`$25K UNDER`), vạch dưới trích dẫn, vòng Subscribe |
 | `INK` | #FFFFFF | | Con số, tiêu đề |
 | `INK2` | #E1DCE8 | | Nhãn dưới số |
@@ -26,7 +26,7 @@ Phạm vi: chỉ long-form 16:9. **Shorts giữ style riêng** (`shorts-spec.md`
 | `CONTEXT` | #BEB8C8 | | Cột/thanh so sánh (đối thủ, năm cũ) |
 | `PANEL` | #120A1A | | Nền hộp, vòng tròn (alpha 82–85 %) |
 | `CARD_SHADE` | #080414 | | Gradient tối bên trái thẻ chương |
-| `FRAME_BG` / `FRAME_GRID` | #0A090E / #16141E | | Nền và lưới quanh khung footage |
+| `FRAME_BG` / `FRAME_GRID` | #0A090E / #16141E | | Nền và lưới quanh khung footage (chỉ khung cũ, không dùng mặc định) |
 
 Quy tắc dùng màu:
 - **Một nhân vật chính = hồng, phần còn lại = xám `CONTEXT`.** Không tô hồng hai thứ đang so sánh.
@@ -52,11 +52,10 @@ Hai kiểu chữ chữ ký:
 
 | Loại | Cách trình bày |
 |---|---|
-| Footage thường | **Khung 82 %**: cửa sổ 1574×886 tại (173, 97), bo góc 22 px, trên nền `#0A090E` có lưới ô 48 px `#16141E`, **viền hồng mảnh** (alpha ~60 %). `lf_theme.frame_overlay()` + `lf_theme.footage_filter()` |
+| Footage thường | **Toàn màn hình 1920×1080** (từ 03/12/2026): scale phủ kín + crop giữa, không khung, không lưới, không viền, không HUD. `lf_theme.footage_filter(opt, slow)` |
 | Grade thường | `eq=contrast=1.06:saturation=0.96` |
 | Tư liệu cũ ("arch") | `eq=contrast=1.08:saturation=0.62,noise=alls=16:allf=t` |
-| Slow-mo | 0,5× (`setpts=2*PTS`), vẫn trong khung |
-| Full-bleed | Chỉ khoảnh khắc lớn |
+| Slow-mo | 0,5× (`setpts=2*PTS`), cũng toàn màn hình |
 | Ảnh tĩnh | Luôn full-bleed + Ken Burns; ảnh không đủ khổ thì lót chính nó làm mờ, không viền đen |
 
 ## 4. Nền đồ hoạ
@@ -118,7 +117,7 @@ python lf_theme.py graphics.json gfx/out --still     # kiểm tra bố cục nha
 python lf_theme.py graphics.json gfx/out             # render MP4 1920x1080 30fps
 python lf_theme.py --card "CHAPTER 3" "THE\nTEST RUNS" bg.png card_03.png
 python lf_theme.py --title "HOW GTA 6\nTOOK OVER\nTHE NBA" bg.png card_00.png
-python lf_theme.py --frame frame_overlay.png
+python lf_theme.py --frame frame_overlay.png         # khung 82 % CŨ, chỉ khi người dùng yêu cầu
 ```
 
 Trong Python: `import lf_theme as T` → `T.render(g, outdir)`, `T.chapter_card(...)`,

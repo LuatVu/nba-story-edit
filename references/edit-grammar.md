@@ -51,7 +51,7 @@ Chapter map thật của video 19:31, kèm thời lượng tính ra:
 
 ## Thủ pháp đặc trưng (giữ nguyên khi sang NBA)
 
-1. **Frame-within-frame** — footage lồng trong khung đen bo góc, có HUD giả
+1. **Frame-within-frame** (Turn On Hoops BỎ từ 03/12/2026: footage long-form phát toàn màn hình) — footage lồng trong khung đen bo góc, có HUD giả
    ("F7 UNFOLD 2016TX", "▶ 20", "Replay ▶|" ở đáy). Tạo cảm giác đang xem lại băng tư liệu.
 2. **CRT archive** — tư liệu cũ bo góc mạnh kiểu màn hình lồi, scanline, nhiễu màu, vignette nặng.
 3. **Cinema plate** — footage chiếu trên màn hình trong rạp chiếu phim trống.

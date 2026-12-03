@@ -4,7 +4,8 @@ Extracted from "How GTA 6 Took Over the NBA" (Nov 2026). Spec: references/longfo
 
 What it gives you
   * tokens: PINK #FF40A0, TEAL #28E1D7, INK..., fonts (Anton, Montserrat ExtraBold)
-  * frame_overlay(): the 82 % rounded footage window on a dark 48 px grid with a thin pink edge
+  * footage_filter(): long-form footage plays FULL SCREEN 1920x1080 (since 2026-12-03; no 82 % window)
+  * frame_overlay(): legacy 82 % rounded window - only if the user explicitly asks for a framed shot
   * GRADE[...]: ffmpeg colour strings for footage ("" normal, "arch" archival)
   * chapter_card(), title_card(), end_card(): 1920x1080 PNGs
   * 8 animated graphic templates (stat, bars, timeline, org, map, threshold, flywheel, quote),
@@ -44,7 +45,7 @@ CONTEXT = (190, 184, 200)        # #BEB8C8  comparison bars / the "other side"
 PANEL = (18, 10, 26)             # #120A1A  box fills (82-85 % alpha)
 CARD_SHADE = (8, 4, 20)          # #080414  left gradient on chapter cards
 FRAME_BG, FRAME_GRID = (10, 9, 14), (22, 20, 30)   # #0A090E / #16141E
-WX, WY, WW, WH = 173, 97, 1574, 886                 # 82 % footage window
+WX, WY, WW, WH = 173, 97, 1574, 886                 # legacy 82 % window (footage is full screen now)
 GRADE = {"": "eq=contrast=1.06:saturation=0.96",
          "arch": "eq=contrast=1.08:saturation=0.62,noise=alls=16:allf=t"}
 
@@ -168,7 +169,7 @@ class Background:
         return f
 
 def frame_overlay(out):
-    """82 % rounded window (radius 22) cut out of a #0A090E panel with a #16141E 48 px grid and a thin pink edge.
+    """LEGACY (not used by default since 2026-12-03). 82 % rounded window (radius 22) cut out of a #0A090E panel with a #16141E 48 px grid and a thin pink edge.
     Overlay it on footage scaled+cropped to 1574x886 at (173, 97)."""
     im = Image.new("RGBA", (W, H), FRAME_BG + (255,)); d = ImageDraw.Draw(im)
     for x in range(0, W, 48):
@@ -186,8 +187,13 @@ def frame_overlay(out):
     im.save(out)
     return out
 
-def footage_filter(opt="", slow=False):
-    """ffmpeg filter_complex for framed footage: input 0 = clip, input 1 = frame_overlay PNG (-loop 1)."""
+def footage_filter(opt="", slow=False, framed=False):
+    """ffmpeg filter_complex for long-form footage -> [o].
+    Default (since 2026-12-03): FULL SCREEN 1920x1080, scale-to-cover + centre crop, one input (0 = clip).
+    framed=True: legacy 82 % window; then input 1 = frame_overlay PNG (-loop 1). Only on explicit request."""
+    if not framed:
+        return (f"[0:v]{'setpts=2*PTS,' if slow else ''}fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,"
+                f"crop={W}:{H},setsar=1,{GRADE[opt]},format=yuv420p[o]")
     return (f"[0:v]{'setpts=2*PTS,' if slow else ''}fps={FPS},scale={WW}:{WH}:force_original_aspect_ratio=increase,"
             f"crop={WW}:{WH},setsar=1,{GRADE[opt]}[f];color=c=0x0a090e:s={W}x{H}:r={FPS}[bg];"
             f"[bg][f]overlay={WX}:{WY}:shortest=1[x];[x][1:v]overlay=0:0,format=yuv420p[o]")
