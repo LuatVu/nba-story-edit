@@ -8,7 +8,7 @@ What it gives you
   * frame_overlay(): legacy 82 % rounded window - only if the user explicitly asks for a framed shot
   * GRADE[...]: ffmpeg colour strings for footage ("" normal, "arch" archival)
   * chapter_card(), title_card(), end_card(): 1920x1080 PNGs
-  * 8 animated graphic templates (stat, bars, timeline, org, map, threshold, flywheel, quote),
+  * 9 animated graphic templates (stat, bars, timeline, org, map, threshold, flywheel, quote, trade),
     rendered from a JSON spec over a blurred, darkened, Ken-Burns photo background.
 
 Usage
@@ -234,18 +234,23 @@ def title_card(title, bg, out):
     _poster_title(d, (120, 200), title, 190)
     im.save(out); return out
 
-def end_card(bg, out, headline="WHO'S NEXT?", sub="TELL ME IN THE COMMENTS", left="WATCH NEXT", right=""):
-    """End-screen layout: two 760x428 video slots (pink outline) + subscribe ring (teal). Hold 5-20 s."""
+def end_card(bg, out, headline="WHO'S NEXT?", sub="TELL ME IN THE COMMENTS", left="", right="", slots=False):
+    """End card: blurred dark photo + Anton question (teal shadow) + Montserrat CTA line, centred. Hold 4-6 s.
+    NO end-screen placeholders by default (rule 03/12/2026: the user does not want the two 'WATCH NEXT' video
+    boxes or the subscribe ring burned into the video). slots=True brings the old layout back only on request."""
     im = ImageEnhance.Brightness(_cover(bg).filter(ImageFilter.GaussianBlur(6))).enhance(0.55).convert("RGBA")
     d = ImageDraw.Draw(im)
-    d.text((960 + 6, 150 + 6), headline, font=font(ANTON, 84), fill=TEAL, anchor="mm")
-    d.text((960, 150), headline, font=font(ANTON, 84), fill=INK, anchor="mm", stroke_width=6, stroke_fill=STROKE)
-    d.text((960, 235), sub, font=font(MONT, 34), fill=INK2, anchor="mm")
-    for x0, lab in ((150, left), (1010, right)):
-        d.rounded_rectangle([x0, 330, x0 + 760, 758], 18, fill=(12, 8, 18, 200), outline=PINK, width=5)
-        if lab:
-            d.text((x0 + 380, 790), lab, font=font(MONT, 30), fill=INK2, anchor="mm")
-    d.ellipse([960 - 95, 845, 960 + 95, 1035], outline=TEAL, width=6)
+    hy, sy = (150, 235) if slots else (500, 600)
+    hs = 84 if slots else 130
+    d.text((960 + 7, hy + 7), headline, font=font(ANTON, hs), fill=TEAL, anchor="mm")
+    d.text((960, hy), headline, font=font(ANTON, hs), fill=INK, anchor="mm", stroke_width=7, stroke_fill=STROKE)
+    d.text((960, sy), sub, font=font(MONT, 40 if not slots else 34), fill=INK2, anchor="mm")
+    if slots:
+        for x0, lab in ((150, left), (1010, right)):
+            d.rounded_rectangle([x0, 330, x0 + 760, 758], 18, fill=(12, 8, 18, 200), outline=PINK, width=5)
+            if lab:
+                d.text((x0 + 380, 790), lab, font=font(MONT, 30), fill=INK2, anchor="mm")
+        d.ellipse([960 - 95, 845, 960 + 95, 1035], outline=TEAL, width=6)
     im.convert("RGB").save(out); return out
 
 # ---------------------------------------------------------------- graphic templates
@@ -519,8 +524,75 @@ def draw_quote(d, t, g, lay=None):
             lay.alpha_composite(a2, (int(cx - s / 2), int(cy - s / 2)))
     footnote(d, g.get("source"), prog(t, 0.3))
 
+_hsc = {}
+def head_disc(path, size):
+    """Round crop of an ESPN-style transparent headshot (1040x760 or 600x436) or any photo, on a PANEL disc."""
+    key = (path, size)
+    if key not in _hsc:
+        im = Image.open(path).convert("RGBA")
+        s = im.height * 0.86                               # head + shoulders square, top-anchored
+        l = (im.width - s) / 2
+        im = im.crop((int(l), 0, int(l + s), int(s))).resize((size, size), Image.LANCZOS)
+        disc = Image.new("RGBA", (size, size), PANEL + (255,))
+        disc.alpha_composite(im)
+        m = Image.new("L", (size * 4, size * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, size * 4 - 1, size * 4 - 1], fill=255)
+        disc.putalpha(m.resize((size, size), Image.LANCZOS)); _hsc[key] = disc
+    return _hsc[key]
+
+def draw_trade(d, t, g, lay=None):
+    """Two-team trade card. sides: [{team, t, color?, gets: [{name, sub, img?, tag?, t}]}] (exactly 2) ·
+    note? {v, label, t} (TEAL line under the card) · kicker · source.
+    img = transparent headshot PNG (round crop); without img a rounded tag box shows `tag` (1ST, 2ND, MIN...)."""
+    kicker(d, g.get("kicker"), prog(t, 0.1))
+    sides = g["sides"]
+    cols = [(120, 880), (1040, 1800)]
+    av = 150; top = 400; rh = 168
+    n_rows = max(len(s["gets"]) for s in sides)
+    if n_rows >= 4:
+        av, rh, top = 112, 128, 380
+    for (x0, x1), s in zip(cols, sides):
+        c = tuple(s.get("color", PINK))
+        p = prog(t, s["t"])
+        if p > 0:
+            dy = (1 - p) * 40
+            text(d, (x0, 300 + dy), s["team"], font(ANTON, 104), INK, p, anchor="ls", stroke=5, shadow=c)
+            tw = d.textlength(s["team"], font=font(ANTON, 104))
+            text(d, (x0 + tw + 26, 296 + dy), "GET", font(MONT, 40), c, p, anchor="ls")
+            d.rectangle([x0, 322 + dy, x0 + (x1 - x0) * p, 328 + dy], fill=alpha(c, p))
+        for i, it in enumerate(s["gets"]):
+            pr = prog(t, it["t"])
+            if pr <= 0:
+                continue
+            y = top + i * rh + (1 - pr) * 30
+            if it.get("img") and lay is not None:
+                disc = head_disc(it["img"], av).copy()
+                disc.putalpha(disc.split()[3].point(lambda v: int(v * pr)))
+                d.ellipse([x0 - 5, y - 5, x0 + av + 5, y + av + 5], fill=alpha(c, pr))
+                lay.alpha_composite(disc, (int(x0), int(y)))
+            else:
+                d.rounded_rectangle([x0, y, x0 + av, y + av], 22, fill=alpha(PANEL, 0.85 * pr), outline=alpha(c, pr), width=5)
+                text(d, (x0 + av / 2, y + av / 2 + 26), it.get("tag", "+"), font(ANTON, int(av * 0.42)), INK, pr, anchor="ms")
+            text(d, (x0 + av + 34, y + av / 2 + 4), it["name"], font(ANTON, 66 if av > 130 else 54), INK, pr, anchor="ls", stroke=4)
+            text(d, (x0 + av + 36, y + av / 2 + 18), it.get("sub", ""), font(MONT, 32), INK2, pr, anchor="la")
+    # swap arrows between the columns
+    pa = prog(t, max(s["t"] for s in sides), 0.5)
+    if pa > 0:
+        cx, cy = 960, top + ((n_rows - 1) * rh + av) / 2
+        for dy_, ang, col in ((-34, 0, PINK), (34, math.pi, TEAL)):
+            x_a, x_b = cx - 50 * pa, cx + 50 * pa
+            d.line([(x_a, cy + dy_), (x_b, cy + dy_)], fill=alpha(col, pa), width=8)
+            tip = (x_b, cy + dy_) if ang == 0 else (x_a, cy + dy_)
+            arrow_head(d, tip, ang, 24, alpha(col, pa))
+    if "note" in g:
+        pn = prog(t, g["note"]["t"])
+        if pn > 0:
+            text(d, (W / 2, 990 + (1 - pn) * 20), g["note"]["v"], font(ANTON, 62), TEAL, pn, anchor="ms", stroke=4)
+            text(d, (W / 2, 1002), g["note"].get("label", ""), font(MONT, 28), INK2, pn, anchor="ma")
+    footnote(d, g.get("source"), prog(t, 0.3))
+
 DRAW = {"stat": draw_stat, "bars": draw_bars, "timeline": draw_timeline, "org": draw_org, "map": draw_map,
-        "threshold": draw_threshold, "flywheel": draw_flywheel, "quote": draw_quote}
+        "threshold": draw_threshold, "flywheel": draw_flywheel, "quote": draw_quote,
+        "trade": draw_trade}
 
 # ---------------------------------------------------------------- render
 def render(g, outdir, still=False, base=""):

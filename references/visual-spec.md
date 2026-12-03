@@ -148,8 +148,8 @@ không mang sang Mỹ**. Lấy kiểu A.
 
 ### Khuyến nghị cho Turn On Hoops
 
-**Theo theme (23/11/2026):** end card = ảnh mờ tối + câu hỏi Anton bóng xanh ngọc + hai ô video viền
-hồng + vòng Subscribe xanh ngọc (`lf_theme.end_card()`). Logo kênh đặt nhỏ nếu cần, không đổi nền sang vàng.
+**Theo theme (23/11/2026):** end card = ảnh mờ tối + câu hỏi Anton bóng xanh ngọc + dòng CTA
+(`lf_theme.end_card()`). KHÔNG vẽ ô "WATCH NEXT", ô video trống hay vòng Subscribe vào video (quy định 03/12/2026, người dùng không thích các placeholder này). Logo kênh đặt nhỏ nếu cần, không đổi nền sang vàng.
 Hai phương án cũ dưới đây chỉ để tham khảo.
 
 Giữ cấu trúc "thương hiệu chỉ ở cuối", nhưng **đổi bảng màu**: logo Turn On Hoops là

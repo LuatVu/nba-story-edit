@@ -5,7 +5,7 @@ behind-the-scenes). Rút từ video "How GTA 6 Took Over the NBA" (21/11/2026), 
 chuẩn ngày 23/11/2026. Khi tài liệu cũ (`visual-spec.md`, bảng màu đen/cam, chapter card serif
 nghiêng, vòng chân `#E8912A`) mâu thuẫn với file này, **file này thắng**.
 
-Code dùng lại: `scripts/lf_theme.py` (token màu, font, filter footage toàn màn hình, 8 mẫu đồ hoạ động, thẻ chương,
+Code dùng lại: `scripts/lf_theme.py` (token màu, font, filter footage toàn màn hình, 9 mẫu đồ hoạ động (thêm `trade` 03/12/2026), thẻ chương,
 thẻ tiêu đề, end card). Đừng viết lại mẫu từ đầu cho từng video. Import module hoặc gọi CLI, chỉ viết
 spec số liệu của video đó.
 
@@ -99,8 +99,10 @@ hợp với **biography**; `org`, `flywheel`, `map` hợp với **behind-the-sce
   tiêu đề Anton 170 px kiểu poster (trắng, viền đen, bóng xanh ngọc). Thẻ hiện đủ ngay frame đầu
   (quy tắc khung đầu chapter trong SKILL.md).
 - **Thẻ tiêu đề** (`title_card`): như thẻ chương, không kicker, chữ 190 px.
-- **End card** (`end_card`): ảnh mờ 6 px, tối 55 %; câu hỏi Anton 84 px (bóng xanh ngọc) + dòng
-  "TELL ME IN THE COMMENTS"; hai ô video 760×428 viền hồng cho end screen; vòng Subscribe viền xanh ngọc.
+- **End card** (`end_card`): ảnh mờ 6 px, tối 55 %; câu hỏi Anton 130 px (bóng xanh ngọc) căn giữa + dòng
+  "TELL ME IN THE COMMENTS" bên dưới, thế thôi. KHÔNG vẽ ô "WATCH NEXT", ô video trống hay vòng Subscribe vào video (quy định 03/12/2026, người dùng không thích các placeholder này).
+  Phần tử end screen của YouTube (nếu dùng) gắn trong Studio, nằm đè lên nền này, không burn-in khung chờ.
+  `slots=True` chỉ khi người dùng yêu cầu rõ.
 - **SFX:** whoosh ở mỗi thẻ chương. **Thẻ tiêu đề KHÔNG whoosh**: riser dưới câu hỏi tiêu đề → nhạc tắt
   0,3–0,5 s → impact trầm đúng frame đầu thẻ (chi tiết `script-template.md` mục "Câu hỏi tiêu đề").
   Nhạc sidechain dưới giọng.
@@ -122,7 +124,7 @@ python lf_theme.py --frame frame_overlay.png         # khung 82 % CŨ, chỉ khi
 ```
 
 Trong Python: `import lf_theme as T` → `T.render(g, outdir)`, `T.chapter_card(...)`,
-`T.end_card(bg, out, headline=..., right=...)`, `T.frame_overlay(path)`, `T.footage_filter(opt, slow)`,
+`T.end_card(bg, out, headline=..., sub=...)`, `T.frame_overlay(path)`, `T.footage_filter(opt, slow)`,
 `T.PINK`, `T.TEAL`...
 
 Spec mỗi đồ hoạ: `id, kind, bg, dur, kicker, source` + trường riêng của mẫu (xem docstring từng

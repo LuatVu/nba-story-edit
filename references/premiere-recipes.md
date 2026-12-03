@@ -207,10 +207,8 @@ chừa ra cũng không mất gì.
 
 ## End card
 
-Theo theme: `lf_theme.end_card(bg, out, headline=..., right=...)` → ảnh mờ tối, câu hỏi Anton
-84 px bóng xanh ngọc, dòng "TELL ME IN THE COMMENTS", hai ô video 760×428 viền hồng cho end screen,
-vòng Subscribe viền xanh ngọc. Giữ đủ lâu cho end screen của YouTube (5–20 s), đặt các phần tử
-end screen trong Studio trùng các ô. Không đọc CTA bằng lời.
+Theo theme: `lf_theme.end_card(bg, out, headline=..., sub=...)` → ảnh mờ tối, câu hỏi Anton
+130 px bóng xanh ngọc căn giữa, dòng "TELL ME IN THE COMMENTS". KHÔNG vẽ ô "WATCH NEXT", ô video trống hay vòng Subscribe vào video (quy định 03/12/2026, người dùng không thích các placeholder này). Giữ 4–6 s. Không đọc CTA bằng lời.
 
 ## Bẫy đã gặp — đọc trước khi debug
 

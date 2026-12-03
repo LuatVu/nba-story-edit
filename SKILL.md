@@ -55,7 +55,7 @@ Tóm tắt:
   cho kicker, nhãn IN HOA, trích dẫn, dòng nguồn.
 - **Footage:** **toàn màn hình 1920×1080** (scale phủ + crop giữa), không khung, không viền, không HUD; grade
   `eq=contrast=1.06:saturation=0.96`, tư liệu cũ thêm desaturate + grain.
-- **Đồ hoạ số liệu:** 8 mẫu `stat · bars · timeline · org · map · threshold · flywheel · quote`,
+- **Đồ hoạ số liệu:** 9 mẫu `stat · bars · timeline · org · map · threshold · flywheel · quote · trade` (`trade`: thẻ hai đội, ảnh headshot tròn, lương, pick, mũi tên hai chiều — dùng cho video trade/cap),
   nền ảnh thật mờ 30 px + tối 45 % + Ken Burns, kicker hồng góc trên trái, dòng nguồn góc dưới trái.
 - **Chuyển động:** neo từng phần tử vào từ được đọc (clip sớm 0,5 s); ease-out 0,45 s trồi 50 px;
   số đếm lên 0,8 s; cột mọc 0,9 s; đường/cung tự vẽ; trích dẫn hiện từng từ.
@@ -248,6 +248,9 @@ khoảng lặng 0.4–0.8s ở black frame giữa các chapter.
   bên thứ ba.
 - **Không watermark góc, không sting mở đầu.** Nhưng **có bumper logo mờ** giữa video
   (0–7 lần) và **luôn có end card 4–6 giây** ở cuối.
+- **End card chỉ có câu hỏi + dòng CTA trên nền ảnh mờ** (quy định 03/12/2026). Không vẽ hai ô "WATCH NEXT"
+  hay vòng tròn Subscribe (placeholder end screen) vào video. `lf_theme.end_card()` mặc định đã bỏ;
+  đừng truyền `left=`/`right=`/`slots=True` trừ khi người dùng yêu cầu rõ. Kiểm tra frame cuối trước khi xuất.
 - **Audio: đừng copy SOFA Zone.** Họ xuất ở −21.4 LUFS và peak chạm 0.0 dBFS (đã clip).
   Giữ −14 LUFS / −1.0 dBTP.
 
@@ -323,8 +326,8 @@ Tóm tắt:
 
 | File | Nội dung |
 |---|---|
-| `references/longform-theme.md` | **Theme long-form chuẩn "Vice neon"**: màu, font, footage toàn màn hình, 8 mẫu đồ hoạ, chuyển động, thẻ chương, end card |
-| `scripts/lf_theme.py` | Module theme: token màu/font, `footage_filter` (footage toàn màn hình), `frame_overlay` (khung cũ, chỉ khi được yêu cầu), 8 mẫu đồ hoạ động từ JSON, `chapter_card`, `title_card`, `end_card` |
+| `references/longform-theme.md` | **Theme long-form chuẩn "Vice neon"**: màu, font, footage toàn màn hình, 9 mẫu đồ hoạ (có `trade`), chuyển động, thẻ chương, end card |
+| `scripts/lf_theme.py` | Module theme: token màu/font, `footage_filter` (footage toàn màn hình), `frame_overlay` (khung cũ, chỉ khi được yêu cầu), 9 mẫu đồ hoạ động từ JSON (có `trade`), `chapter_card`, `title_card`, `end_card` |
 | `references/thumbnail-spec.md` | **Thumbnail long-form** kiểu @basketballreach: số đo 40 ảnh, quy tắc, nguồn ảnh nét, checklist |
 | `scripts/lf_thumb.py` | Thumbnail 1280×720: `splash` (1 người, khán đài thật đen trắng) / `group` (2–5 người), làm nét 3D, đo độ nét mặt |
 | `references/shorts-spec.md` | **Shorts**: số đo 3 video mẫu, cấu trúc, caption, cutout animation, slow-mo, cover, checklist |
