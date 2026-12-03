@@ -101,7 +101,9 @@ hợp với **biography**; `org`, `flywheel`, `map` hợp với **behind-the-sce
 - **Thẻ tiêu đề** (`title_card`): như thẻ chương, không kicker, chữ 190 px.
 - **End card** (`end_card`): ảnh mờ 6 px, tối 55 %; câu hỏi Anton 84 px (bóng xanh ngọc) + dòng
   "TELL ME IN THE COMMENTS"; hai ô video 760×428 viền hồng cho end screen; vòng Subscribe viền xanh ngọc.
-- **SFX:** whoosh ở thẻ tiêu đề và mỗi thẻ chương. Nhạc sidechain dưới giọng.
+- **SFX:** whoosh ở mỗi thẻ chương. **Thẻ tiêu đề KHÔNG whoosh**: riser dưới câu hỏi tiêu đề → nhạc tắt
+  0,3–0,5 s → impact trầm đúng frame đầu thẻ (chi tiết `script-template.md` mục "Câu hỏi tiêu đề").
+  Nhạc sidechain dưới giọng.
 
 ## 8. Thumbnail long-form
 

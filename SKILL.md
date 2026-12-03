@@ -75,7 +75,9 @@ Tóm tắt:
 Edit bám theo chapter. Không có chapter map thì không mở Premiere.
 Dùng template trong `references/script-template.md`. Ra được:
 - danh sách chapter + thời lượng dự kiến
-- câu hook (≤ 2 câu, đặt ở 0:00–0:12)
+- câu hook (≤ 2 câu, đặt ở 0:00–0:15, gợi ngay mâu thuẫn của tiêu đề)
+- cold open 60–90 s, **câu hỏi tiêu đề là câu cuối cold open, trước 1:30**, rồi thẻ tiêu đề
+  (âm thanh: riser → lặng → impact, **không whoosh**; chi tiết `script-template.md` mục "Câu hỏi tiêu đề")
 - mỗi chapter một "asset need": footage / ảnh / chart / quote
 
 ### 2. Fact-check — bắt buộc, không bỏ qua
@@ -134,7 +136,8 @@ trong Premiere — xem `premiere-recipes.md`.
 ### 6. Audio
 Skill này không xử lý được audio (không nghe được). Ra checklist cho user:
 beat nhạc trùng cut chapter, **nhạc đặt thấp hơn giọng ~20 dB trong dải giọng** rồi nâng
-4–10 dB ở khoảng lặng (số đo ở `edit-grammar.md`), SFX whoosh ở mỗi chapter card,
+4–10 dB ở khoảng lặng (số đo ở `edit-grammar.md`), SFX whoosh ở mỗi chapter card (thẻ tiêu đề
+thì riser + khoảng lặng + impact, **không whoosh**),
 khoảng lặng 0.4–0.8s ở black frame giữa các chapter.
 
 ### Giọng đọc (VoiceStudio) — mặc định, không dùng ElevenLabs
@@ -156,11 +159,21 @@ khoảng lặng 0.4–0.8s ở black frame giữa các chapter.
 - Nghe lại và soát tên riêng/số (Sengun, Jokic, 20.4...). Đọc sai thì viết lại theo cách đọc
   (vd "twenty point four") và tạo lại câu đó.
 
-### Nhạc nền (Mixkit)
+### Nhạc nền (YouTube Audio Library, Mixkit phụ)
 
-- **Nguồn nhạc mặc định:** [Mixkit Free Stock Music](https://mixkit.co/free-stock-music/). Tải bằng
+- **Nguồn nhạc chính (từ 03/12/2026): YouTube Audio Library** (YouTube Studio → Audio Library).
+  Hướng nhạc của kênh: **rap / hip-hop / trap, nhạc đường phố, trẻ trung, nhịp nhanh** (lọc Genre =
+  Hip Hop & Rap; trap ~130–150 BPM nhịp half-time để không lấn giọng). **Chỉ lấy bản instrumental,
+  không có lời rap** (VO đè lên).
+  - Thư viện nằm trong YouTube Studio, phải đăng nhập tài khoản kênh: người dùng tải về, hoặc Claude
+    mở bằng trình duyệt trong app nếu người dùng đã đăng nhập. Không tải từ site trung gian.
+  - Bài có biểu tượng **Attribution required**: chép dòng ghi công vào mô tả video. Ghi tên bài,
+    nghệ sĩ, license vào `music/CREDITS.md` của dự án.
+  - Nhạc Audio Library dùng được khi bật kiếm tiền; vẫn kiểm tra tab Copyright sau khi upload.
+- **Nguồn phụ: [Mixkit Free Stock Music](https://mixkit.co/free-stock-music/)**, chỉ khi cần nhạc
+  cinematic/không khí mà Audio Library thiếu. Tải bằng
   `https://assets.mixkit.co/music/<ID>/<ID>.mp3`, lấy ID từ trang tag (cinematic, dramatic, sport).
-- Mixkit cho phép dùng miễn phí trong video, không bắt buộc ghi credit. Kiểm tra lại điều khoản
+  Mixkit cho phép dùng miễn phí trong video, không bắt buộc ghi credit. Kiểm tra lại điều khoản
   trên trang Mixkit trước khi xuất bản.
 - Đã dùng trong bản review (xem `music/` trong dự án Curry 2015-16): Silent Descent, Vastness,
   The Journey, Sports Highlights, Epic Games, Echoes, Ode to Loneliness, Epical Drums 01,
@@ -257,7 +270,7 @@ Hỏi trước: chủ đề/tin gì, cầu thủ nào, độ dài, có VO chưa,
 4. **Shot cutout**: viết spec JSON cho từng cảnh ảnh (`scripts/shorts_reveal.py --example`), lấy
    mốc `in` của mỗi người từ `words.json` → render MP4.
 5. **Ghép** (ffmpeg concat hoặc Premiere sequence 1080×1920) theo thứ tự lời; thêm light leak /
-   tint / grain ở chỗ chuyển đoạn; nhạc Mixkit sidechain dưới giọng.
+   tint / grain ở chỗ chuyển đoạn; nhạc (YouTube Audio Library, hip-hop instrumental) sidechain dưới giọng.
 6. **Caption**: `scripts/shorts_captions.py words.json caps.ass --burn ghep.mp4 short.mp4`.
 7. **Loudness** −14 LUFS / −1 dBTP (cách làm như `export/_loudnorm.sh`).
 8. **Cover**: `scripts/shorts_thumb.py cutout.png "TỪ1\nTỪ2" cover.png --team XXX --preview`,

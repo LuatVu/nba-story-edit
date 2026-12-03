@@ -27,13 +27,14 @@ Chapter map thật của video 19:31, kèm thời lượng tính ra:
 
 **Công thức rút ra:**
 
-- Cold open dài: **2:30–3:00**, chiếm ~14% thời lượng. Hoài niệm, dựng cảm xúc,
-  kết bằng câu hỏi trung tâm. Không vội vào luận điểm.
+- Cold open dài: **2:30–3:00**, chiếm ~14% thời lượng (số đo SOFA Zone). Hoài niệm, dựng cảm xúc,
+  kết bằng câu hỏi trung tâm. **Turn On Hoops không theo con số này:** cold open 60–90 s, câu hỏi
+  tiêu đề trước 1:30 (`script-template.md` mục "Câu hỏi tiêu đề").
 - Thân bài: **8–10 chapter, trung bình 1:37** (đo được 97 giây). Mỗi chapter đúng một nguyên nhân.
 - Payoff: **~2:00**, chiếm ~11%. Trả lời câu hỏi ở cold open.
 - Tổng **10–25 phút** cho video thường. Flagship 36–65 phút (có, nhưng hiếm, thường là collab).
 
-Áp cho NBA: giữ nguyên tỉ lệ. Video 16 phút = cold open 2:15 + 8 chapter × 1:35 + payoff 1:45.
+Áp cho NBA: giữ tỉ lệ thân bài/payoff, rút cold open. Video 16 phút ≈ cold open 1:15 + 8–9 chapter × 1:35 + payoff 1:45.
 
 ## Nhịp trong chapter
 

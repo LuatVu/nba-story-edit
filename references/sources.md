@@ -241,7 +241,15 @@ Khi người dùng đưa file cảnh quay / highlight để cắt minh hoạ:
 
 ## Nhạc & SFX
 
-Epidemic Sound · Artlist · Musicbed · Soundstripe — đều cần thuê bao.
+**SFX mặc định: Mixkit Sound Effects** (https://mixkit.co/free-sound-effects/, miễn phí, không bắt buộc
+credit; kiểm tra điều khoản trước khi xuất bản). Từ khoá: `riser`, `impact`, `cinematic boom`, `whoosh`.
+Ghi file đã dùng vào `music/CREDITS.md` của dự án.
+
+
+**Nhạc nền mặc định: YouTube Audio Library** (YouTube Studio, lọc Hip Hop & Rap, chỉ bản instrumental;
+bài "Attribution required" phải ghi công trong mô tả). Mixkit là nguồn phụ. Xem SKILL.md mục "Nhạc nền".
+
+Thư viện trả phí nếu sau này cần (không dùng mặc định): Epidemic Sound · Artlist · Musicbed · Soundstripe — đều cần thuê bao.
 Không dùng nhạc "no copyright" trôi nổi trên YouTube: phần lớn không có giấy tờ thật.
 
 ## Font (đều free, SIL OFL)
