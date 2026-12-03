@@ -159,21 +159,16 @@ khoảng lặng 0.4–0.8s ở black frame giữa các chapter.
 - Nghe lại và soát tên riêng/số (Sengun, Jokic, 20.4...). Đọc sai thì viết lại theo cách đọc
   (vd "twenty point four") và tạo lại câu đó.
 
-### Nhạc nền (YouTube Audio Library, Mixkit phụ)
+### Nhạc nền (Mixkit)
 
-- **Nguồn nhạc chính (từ 03/12/2026): YouTube Audio Library** (YouTube Studio → Audio Library).
-  Hướng nhạc của kênh: **rap / hip-hop / trap, nhạc đường phố, trẻ trung, nhịp nhanh** (lọc Genre =
-  Hip Hop & Rap; trap ~130–150 BPM nhịp half-time để không lấn giọng). **Chỉ lấy bản instrumental,
-  không có lời rap** (VO đè lên).
-  - Thư viện nằm trong YouTube Studio, phải đăng nhập tài khoản kênh: người dùng tải về, hoặc Claude
-    mở bằng trình duyệt trong app nếu người dùng đã đăng nhập. Không tải từ site trung gian.
-  - Bài có biểu tượng **Attribution required**: chép dòng ghi công vào mô tả video. Ghi tên bài,
-    nghệ sĩ, license vào `music/CREDITS.md` của dự án.
-  - Nhạc Audio Library dùng được khi bật kiếm tiền; vẫn kiểm tra tab Copyright sau khi upload.
-- **Nguồn phụ: [Mixkit Free Stock Music](https://mixkit.co/free-stock-music/)**, chỉ khi cần nhạc
-  cinematic/không khí mà Audio Library thiếu. Tải bằng
-  `https://assets.mixkit.co/music/<ID>/<ID>.mp3`, lấy ID từ trang tag (cinematic, dramatic, sport).
-  Mixkit cho phép dùng miễn phí trong video, không bắt buộc ghi credit. Kiểm tra lại điều khoản
+- **Nguồn nhạc mặc định:** [Mixkit Free Stock Music](https://mixkit.co/free-stock-music/). Tải bằng
+  `https://assets.mixkit.co/music/<ID>/<ID>.mp3`, lấy ID từ trang tag.
+- **Hướng nhạc của kênh (03/12/2026): rap / hip-hop / trap, nhạc đường phố, trẻ trung, nhịp nhanh.**
+  Lấy từ tag [`hip-hop`](https://mixkit.co/free-stock-music/hip-hop/) và
+  [`trap`](https://mixkit.co/free-stock-music/trap/); chỉ bản instrumental, không lời rap (VO đè lên);
+  trap ~130–150 BPM nhịp half-time để không lấn giọng. Tag cinematic/dramatic chỉ dùng khi một đoạn
+  cần không khí trầm (quote card, payoff).
+- Mixkit cho phép dùng miễn phí trong video, không bắt buộc ghi credit. Kiểm tra lại điều khoản
   trên trang Mixkit trước khi xuất bản.
 - Đã dùng trong bản review (xem `music/` trong dự án Curry 2015-16): Silent Descent, Vastness,
   The Journey, Sports Highlights, Epic Games, Echoes, Ode to Loneliness, Epical Drums 01,
@@ -270,7 +265,7 @@ Hỏi trước: chủ đề/tin gì, cầu thủ nào, độ dài, có VO chưa,
 4. **Shot cutout**: viết spec JSON cho từng cảnh ảnh (`scripts/shorts_reveal.py --example`), lấy
    mốc `in` của mỗi người từ `words.json` → render MP4.
 5. **Ghép** (ffmpeg concat hoặc Premiere sequence 1080×1920) theo thứ tự lời; thêm light leak /
-   tint / grain ở chỗ chuyển đoạn; nhạc (YouTube Audio Library, hip-hop instrumental) sidechain dưới giọng.
+   tint / grain ở chỗ chuyển đoạn; nhạc Mixkit (hip-hop/trap instrumental) sidechain dưới giọng.
 6. **Caption**: `scripts/shorts_captions.py words.json caps.ass --burn ghep.mp4 short.mp4`.
 7. **Loudness** −14 LUFS / −1 dBTP (cách làm như `export/_loudnorm.sh`).
 8. **Cover**: `scripts/shorts_thumb.py cutout.png "TỪ1\nTỪ2" cover.png --team XXX --preview`,
