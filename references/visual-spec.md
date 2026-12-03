@@ -179,6 +179,9 @@ Quy tắc:
 - Ưu tiên câu khẳng định gây tranh cãi hơn câu hỏi
 
 ### Thumbnail
+
+> **Đã thay bằng `thumbnail-spec.md` (03/12/2026).** Phần dưới chỉ là số đo cũ để tham khảo.
+
 SOFA Zone: viền màu quanh ảnh + badge series góc trái + chữ gradient vàng cỡ lớn +
 dải chữ phụ dưới đáy + 3–5 nhân vật cắt ghép.
 

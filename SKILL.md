@@ -101,7 +101,10 @@ Ghi nguồn + ngày truy xuất vào `facts.md` cạnh project.
   Cách tải và kiểm tra file: `references/sources.md` mục "Tải media từ internet".
   Người dùng chấp nhận rủi ro Content ID / bản quyền; nhắc một lần, ghi nguồn từng file vào
   `facts.md` / catalog, không cần hỏi lại trước mỗi lần tải.
-- **Ảnh/footage minh hoạ và thumbnail do AI tạo: dùng OpenAI** qua MCP server `openai-image`,
+- **Thumbnail long-form: theo `references/thumbnail-spec.md` + `scripts/lf_thumb.py`** (kiểu @basketballreach:
+  không chữ, mặt cầu thủ to và nét, cắt nền tinh, nền khán đài đen trắng). Ảnh nguồn là ảnh báo chí
+  chất lượng cao, không lấy từ clip của video, không dùng AI vẽ cầu thủ.
+- **Ảnh/footage minh hoạ do AI tạo: dùng OpenAI** qua MCP server `openai-image`,
   tool `generate_image`. Mặc định: `model: "gpt-image-2"`, `quality: "low"`, `size: "1024x1024"`
   (hoặc `"1536x1024"` cho ngang 16:9, `"1024x1536"` cho dọc Shorts). Chỉ đổi sang `"medium"` hoặc
   `"high"` khi user yêu cầu rõ hoặc khi là thumbnail cần chất lượng cao để lên hình cuối.
@@ -207,6 +210,10 @@ khoảng lặng 0.4–0.8s ở black frame giữa các chapter.
   `scale+crop` theo thời gian rồi import clip) và nhớ giữ ảnh ở chất lượng đủ để không vỡ khi zoom.
   Kiểm tra trước khi xuất: xem preview từng cảnh ảnh, không được có cảnh nào đứng yên.
 
+- **Thumbnail long-form: 0 chữ, người chính chiếm ≥ 35 % khung, ảnh báo chí nét (đầu ≥ 350 px), áo đội
+  hiện tại, biểu cảm khớp tiêu đề.** Làm bằng `scripts/lf_thumb.py` (`splash` 1 người / `group` 2–5 người),
+  chi tiết và checklist ở `references/thumbnail-spec.md`. Không theo theme neon, không viền, không badge.
+
 - **Không burn-in phụ đề (long-form; Shorts thì BẮT BUỘC có caption).** Khán giả Mỹ nghe tiếng Anh native. Bỏ track chữ đi sẽ thấy
   frame trống — lấp bằng chart, ảnh archival, chapter card, chứ không lấp bằng chữ.
 - **Không re-upload compilation của kênh khác.** SOFA Zone có làm (thấy watermark
@@ -306,6 +313,8 @@ Tóm tắt:
 |---|---|
 | `references/longform-theme.md` | **Theme long-form chuẩn "Vice neon"**: màu, font, footage toàn màn hình, 8 mẫu đồ hoạ, chuyển động, thẻ chương, end card |
 | `scripts/lf_theme.py` | Module theme: token màu/font, `footage_filter` (footage toàn màn hình), `frame_overlay` (khung cũ, chỉ khi được yêu cầu), 8 mẫu đồ hoạ động từ JSON, `chapter_card`, `title_card`, `end_card` |
+| `references/thumbnail-spec.md` | **Thumbnail long-form** kiểu @basketballreach: số đo 40 ảnh, quy tắc, nguồn ảnh nét, checklist |
+| `scripts/lf_thumb.py` | Thumbnail 1280×720: `splash` (1 người, khán đài thật đen trắng) / `group` (2–5 người), làm nét 3D, đo độ nét mặt |
 | `references/shorts-spec.md` | **Shorts**: số đo 3 video mẫu, cấu trúc, caption, cutout animation, slow-mo, cover, checklist |
 | `references/shorts-analysis-data/` | Contact sheet, chuỗi frame từng hiệu ứng, điểm cắt của 3 Shorts mẫu |
 | `scripts/shorts_cutout.py` | Tách cầu thủ khỏi nền ảnh (rembg) → PNG trong suốt |

@@ -68,7 +68,7 @@ Chapter map thật của video 19:31, kèm thời lượng tính ra:
 ## Những thứ KHÔNG mang sang
 
 - Tiêu đề ALL CAPS + hậu tố "| SOFA Zone". Khán giả Mỹ đọc là spam.
-- Thumbnail viền màu + badge series + chữ gradient to. Xem visual-spec.
+- Thumbnail viền màu + badge series + chữ gradient to (số đo SOFA Zone). Kênh mình KHÔNG làm vậy: xem `thumbnail-spec.md`.
 - Track phụ đề burn-in.
 - Dùng lại compilation của kênh khác (có watermark người khác trong frame).
 

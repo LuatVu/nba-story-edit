@@ -107,9 +107,8 @@ hợp với **biography**; `org`, `flywheel`, `map` hợp với **behind-the-sce
 
 ## 8. Thumbnail long-form
 
-Theo cùng theme: ảnh nền nhiều màu hồng/xanh ngọc, một nhân vật chính, 2–3 từ Anton trắng viền đen
-với bóng xanh ngọc. Quy tắc thumbnail chung (0–3 từ, không badge, không viền khung) ở `visual-spec.md`
-vẫn áp dụng.
+**Thumbnail KHÔNG theo theme này** (đổi ngày 03/12/2026). Dùng `references/thumbnail-spec.md` +
+`scripts/lf_thumb.py`: không chữ, cầu thủ đủ màu và nét trên nền khán đài đen trắng, kiểu @basketballreach.
 
 ## 9. Cách dùng `scripts/lf_theme.py`
 
