@@ -4,6 +4,22 @@ Thân bài 8–10 chapter × ~1:35 và payoff ~11% theo số đo SOFA Zone. **Co
 (~14%, 2:00+): kênh dùng 60–90 s, câu hỏi tiêu đề trước 1:30** (xem mục "Câu hỏi tiêu đề" cuối file).
 Ví dụ dưới tính cho video 16 phút.
 
+### Ngân sách từ cho VO (đo 03/12/2026)
+
+Giọng David (VoiceStudio, speed 1.0) đọc **≈ 164 từ/phút** (xem SKILL.md mục Giọng đọc).
+Phần không lời (thẻ tiêu đề 3 s, khoảng lặng 0,4–0,8 s giữa chương, thẻ trade/số liệu, footage thở)
+cộng thêm **≈ 60–90 s** cho video 8–10 chương (ước tính, đo lại sau khi dựng xong video đầu tiên).
+
+| Thời lượng video mong muốn | Lời đọc | Số từ VO (đếm sau khi viết số thành chữ) |
+|---|---|---|
+| 8 phút | ≈ 6:45–7:00 | ≈ 1.100–1.150 |
+| 10 phút | ≈ 8:45–9:00 | ≈ 1.450–1.500 |
+| 12 phút | ≈ 10:45–11:00 | ≈ 1.750–1.800 |
+| 16 phút | ≈ 14:45–15:00 | ≈ 2.400–2.450 |
+
+Công thức: `từ ≈ (thời lượng video − 75 s) × 164 / 60`. Ví dụ đối chiếu: video "5 Trades Under the Apron"
+viết 1.350 từ (lời đọc 8:15) cho mục tiêu 10–12 phút, thiếu khoảng 150–400 từ.
+
 ---
 
 ## 1. Biography — toàn bộ sự nghiệp

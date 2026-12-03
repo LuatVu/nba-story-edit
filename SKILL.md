@@ -155,9 +155,21 @@ khoảng lặng 0.4–0.8s ở black frame giữa các chapter.
   `steps: 32` cho bản xuất (16 cho nháp), `speed` 1.0 (Shorts có thể 1.05–1.1).
   Long-form: tạo theo từng chapter rồi căn timing bằng `silencedetect` như mục 5b.
   Shorts: tạo một lần cả kịch bản → `vo.wav`.
+- **Tốc độ đọc đo được (David, speed 1.0, steps 32): ≈ 164 từ/phút** (dải 153–184 theo chương;
+  đo 03/12/2026 trên 8 chương, 1.350 từ → 8:15). Đếm từ **sau khi đã viết số thành chữ**
+  ("twenty-one point six" = 4 từ). Đoạn nhiều số và câu ngắn chậm hơn (≈ 155), đoạn kết/CTA nhanh hơn (≈ 180).
+  Dùng con số này khi lập ngân sách từ cho kịch bản (bảng ở đầu `references/script-template.md`),
+  **không dùng 150 từ/phút** như thói quen: thiếu khoảng 10 % thời lượng.
 - Lấy file: kết quả trả về `audio_id`; tải bằng
   `curl -o vo.mp3 http://127.0.0.1:3900/audio/<audio_id>.mp3` (hoặc `.ogg`) vào thư mục project.
   Nếu kết quả trả về base64 thay vì URL/file, đừng in nó ra — chỉ lấy `audio_id` rồi tải qua URL trên.
+  Ở chế độ mặc định (`resources`) kết quả base64 quá lớn nên Claude Code tự lưu ra file
+  `tool-results/mcp-voicestudio-generate_speech-*.txt`: giải mã file đó bằng Python
+  (JSON `{result: "<json>"}` → trường chuỗi dài là base64 WAV), không đọc vào ngữ cảnh.
+- Soát bản thu bằng faster-whisper (`small.en`, CPU) và so với kịch bản bằng `difflib`; khác biệt chỉ
+  ở cách viết số ("15th" so với "fifteenth") là bình thường, chỉ thu lại chương có từ bị méo.
+  Lưu ý: bản faster-whisper hiện tại lỗi khi đọc file trực tiếp (`metadata_errors`), nên giải mã
+  bằng ffmpeg ra PCM 16 kHz rồi truyền mảng numpy vào `transcribe`.
 - Trước khi tạo: `check_health` — nếu lỗi kết nối thì app VoiceStudio chưa mở; nhờ người dùng mở app.
 - Nghe lại và soát tên riêng/số (Sengun, Jokic, 20.4...). Đọc sai thì viết lại theo cách đọc
   (vd "twenty point four") và tạo lại câu đó.
@@ -259,7 +271,7 @@ Tóm tắt những gì phải có:
 
 Hỏi trước: chủ đề/tin gì, cầu thủ nào, độ dài, có VO chưa, footage nào.
 
-1. **Kịch bản 130–190 từ** (≈ 55–75 s ở tốc độ đọc VoiceStudio 1.0). Câu 1 là hook dạng câu hỏi hoặc
+1. **Kịch bản 130–190 từ** (≈ 48–70 s ở speed 1.0, ≈ 164 từ/phút; nhanh hơn nữa nếu dùng 1.05–1.1). Câu 1 là hook dạng câu hỏi hoặc
    khẳng định lơ lửng; đánh dấu chỗ reset ~15–20 s; câu cuối nối ngược về câu đầu hoặc là CTA
    "let me know in the comments". Mọi con số vào `facts.md` như long-form.
 2. **VO**: VoiceStudio, profile **NBA Commenter - David** (xem mục Giọng đọc) → `vo.mp3`.
