@@ -198,6 +198,12 @@ khoảng lặng 0.4–0.8s ở black frame giữa các chapter.
   Cách làm: thẻ chương phải hiển thị đầy đủ ngay từ giây đầu (không trượt vào), hoặc chapter mở bằng một
   ảnh/clip có nội dung rõ ràng. Mỗi chapter cần một khung đầu khác nhau.
   Kiểm tra trước khi xuất: trích khung ở đúng mốc bắt đầu của từng chapter và xem có phải nền trống không.
+  **Mốc chapter trong mô tả YouTube phải LÀM TRÒN LÊN (ceil) giây bắt đầu thẻ chương, không làm tròn xuống**
+  (quy định 04/12/2026). Thẻ chương đứng sau 0,5 s màn đen: thẻ bắt đầu ở 53,5 s mà ghi `0:53` thì YouTube lấy
+  khung đen (hoặc shot cuối chapter trước) → mọi chapter hiện ảnh thumbnail. Ghi `0:54`. Kiểm tra: trích khung
+  tại đúng giây nguyên ghi trong mô tả (`ffmpeg -ss <giây> -frames:v 1`) cho từng chapter, khung đó phải là thẻ
+  chương của chính chapter ấy. YouTube cần vài giờ sau khi xử lý xong mới tạo ảnh chapter; nếu mốc đã đúng
+  mà vẫn thấy thumbnail thì chờ, đừng tải lại video.
 
 - **Không lặp lại cùng một ảnh hoặc clip trong một video long-form.** Mỗi ảnh, clip hay đoạn footage chỉ
   xuất hiện một lần. Nếu cần nhắc lại một khoảnh khắc, hãy dùng khung khác của cùng một trận (crop khác,
